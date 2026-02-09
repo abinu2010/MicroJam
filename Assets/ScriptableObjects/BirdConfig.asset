@@ -15,7 +15,7 @@ MonoBehaviour:
   animalType: 0
   roundSeconds: 120
   hordeStartDelaySeconds: 2.5
-  hordeBaseSpeed: 4
+  hordeBaseSpeed: 5
   hordeMaxSpeed: 10
   speedRampSeconds: 120
   playerHorizontalSpeed: 7

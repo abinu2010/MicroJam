@@ -26,7 +26,7 @@ public class UIHud2D : MonoBehaviour
 
         int s = Mathf.CeilToInt(seconds);
         if (s < 0) s = 0;
-        timeText.text = "Time left: " + s;
+        timeText.text = "Reach Destination in: " + s;
     }
 
     public void SetFade(float isolation01)
