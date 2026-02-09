@@ -15,7 +15,7 @@ MonoBehaviour:
   animalType: 0
   roundSeconds: 120
   hordeStartDelaySeconds: 2.5
-  hordeBaseSpeed: 6
+  hordeBaseSpeed: 4
   hordeMaxSpeed: 10
   speedRampSeconds: 120
   playerHorizontalSpeed: 7
@@ -28,11 +28,13 @@ MonoBehaviour:
   isolationGainPerSecond: 0.35
   isolationLosePerSecond: 0.55
   obstacleHitIsolationSpike: 0.18
-  obstaclePrefabs: []
+  obstaclePrefabs:
+  - {fileID: 1095164618277377361, guid: 9bc33dab02e85bd4daa43b3c2c97cb6c, type: 3}
+  - {fileID: 801664076422658257, guid: 43c48f2d0612fbb4aa993595b29ec3c2, type: 3}
   spawnIntervalBase: 1.2
   spawnIntervalMin: 0.55
   spawnAheadDistance: 18
   spawnYRange: {x: -3.5, y: 3.5}
-  backgroundSprite: {fileID: 0}
-  hordeVisualPrefab: {fileID: 0}
-  playerVisualPrefab: {fileID: 0}
+  backgroundSprite: {fileID: 21300000, guid: 6f39592753a8d2c4689284326a429208, type: 3}
+  hordeVisualPrefab: {fileID: 4619416715115122274, guid: 04bb0a34148d2fb4b8d4aa6c586b4b14, type: 3}
+  playerVisualPrefab: {fileID: 919722269686274983, guid: 105ba14e60d031447bc0c550e67fc92a, type: 3}
