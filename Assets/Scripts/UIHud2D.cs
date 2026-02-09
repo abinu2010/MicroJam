@@ -13,6 +13,8 @@ public class UIHud2D : MonoBehaviour
 
     [SerializeField] private IsolationSystem2D isolationSystem;
 
+    private bool gameOverShown;
+
     public void SetIsolationSystem(IsolationSystem2D system)
     {
         isolationSystem = system;
@@ -46,13 +48,27 @@ public class UIHud2D : MonoBehaviour
 
     public void ShowGameOver(string title, string sub)
     {
-        if (gameOverPanel != null) gameOverPanel.SetActive(true);
+        gameOverShown = true;
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+            gameOverPanel.transform.SetAsLastSibling();
+        }
+
+        if (screenFadeImage != null)
+        {
+            screenFadeImage.raycastTarget = false;
+            screenFadeImage.transform.SetAsFirstSibling();
+        }
+
         if (titleText != null) titleText.text = title;
         if (subText != null) subText.text = sub;
     }
 
     public void HideGameOver()
     {
+        gameOverShown = false;
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
     }
 
@@ -61,7 +77,12 @@ public class UIHud2D : MonoBehaviour
         if (isolationSystem == null) return;
 
         float iso = isolationSystem.Isolation01;
+
         SetIsolation(iso);
-        SetFade(iso);
+
+        if (!gameOverShown)
+        {
+            SetFade(iso);
+        }
     }
 }

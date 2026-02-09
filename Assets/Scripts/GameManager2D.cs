@@ -23,6 +23,8 @@ public class GameManager2D : MonoBehaviour
     [SerializeField] private UIHud2D hud;
 
     private AnimalConfig activeConfig;
+    [SerializeField] private LivesUI livesUI;
+
     private float startTime;
     private bool ended;
 
@@ -31,7 +33,10 @@ public class GameManager2D : MonoBehaviour
         Time.timeScale = 1f;
 
         activeConfig = ResolveConfig();
+        Debug.Log("Selected: " + (GameSession.Instance != null ? GameSession.Instance.SelectedAnimal.ToString() : "NoSession") + " Config: " + (activeConfig != null ? activeConfig.name : "None"));
+
         ApplyConfig(activeConfig);
+
 
         startTime = Time.time;
         ended = false;
@@ -62,12 +67,12 @@ public class GameManager2D : MonoBehaviour
 
     AnimalConfig ResolveConfig()
     {
-        //AnimalType selected = GameSession.Instance != null ? GameSession.Instance.SelectedAnimal : AnimalType.Bird;
+        AnimalType selected = GameSession.Instance != null ? GameSession.Instance.SelectedAnimal : AnimalType.Bird;
 
-        //if (selected == AnimalType.Fish) return fishConfig;
-        //if (selected == AnimalType.Mammal) return mammalConfig;
-        //return birdConfig;
-        return fishConfig;
+        if (selected == AnimalType.Fish) return fishConfig;
+        if (selected == AnimalType.Mammal) return mammalConfig;
+        return birdConfig;
+        // return fishConfig;
     }
 
     void ApplyConfig(AnimalConfig config)
@@ -97,6 +102,14 @@ public class GameManager2D : MonoBehaviour
         spawner.ApplyConfig(config);
 
         PositionPlayerNearHorde();
+        PlayerLives lives = playerRoot.GetComponent<PlayerLives>();
+        if (lives != null)
+        {
+            lives.SetGameManager(this);
+            lives.ResetLives();
+            if (livesUI != null) livesUI.SetPlayerLives(lives);
+        }
+
     }
 
     void PositionPlayerNearHorde()
@@ -123,6 +136,14 @@ public class GameManager2D : MonoBehaviour
         instance.transform.localPosition = Vector3.zero;
     }
 
+    public void ForceLoseByHit()
+    {
+        if (ended) return;
+        ended = true;
+        Time.timeScale = 0f;
+        hud.ShowGameOver("You are lost and isolated", "You ran out of lives");
+    }
+
     void EndLose()
     {
         ended = true;
@@ -146,6 +167,6 @@ public class GameManager2D : MonoBehaviour
     public void BackToMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MenuScene");
+        SceneManager.LoadScene("MainMenu");
     }
 }

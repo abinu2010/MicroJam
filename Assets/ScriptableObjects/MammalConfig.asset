@@ -33,6 +33,6 @@ MonoBehaviour:
   spawnIntervalMin: 0.55
   spawnAheadDistance: 18
   spawnYRange: {x: -3.5, y: 3.5}
-  backgroundSprite: {fileID: 0}
+  backgroundSprite: {fileID: 21300000, guid: aacf1faa681d0eb4a85c6e1fc10f7065, type: 3}
   hordeVisualPrefab: {fileID: 0}
   playerVisualPrefab: {fileID: 0}

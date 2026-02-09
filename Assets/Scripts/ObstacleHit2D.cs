@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ObstacleHit2D : MonoBehaviour
 {
-    [SerializeField] private IsolationSystem2D isolationSystem;
+    private IsolationSystem2D isolationSystem;
 
     public void SetIsolationSystem(IsolationSystem2D system)
     {
@@ -12,8 +12,16 @@ public class ObstacleHit2D : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
-        if (isolationSystem == null) return;
 
-        isolationSystem.SpikeFromObstacle();
+        PlayerLives lives = other.GetComponent<PlayerLives>();
+        if (lives != null)
+        {
+            lives.TakeHit();
+        }
+
+        if (isolationSystem != null)
+        {
+            isolationSystem.SpikeFromObstacle();
+        }
     }
 }
