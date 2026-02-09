@@ -37,6 +37,10 @@ public class GameManager2D : MonoBehaviour
 
         ApplyConfig(activeConfig);
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayGameMusic();
+        }
 
         startTime = Time.time;
         ended = false;
@@ -141,6 +145,12 @@ public class GameManager2D : MonoBehaviour
         if (ended) return;
         ended = true;
         Time.timeScale = 0f;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayLoseSound();
+        }
+
         hud.ShowGameOver("You are lost and isolated", "You ran out of lives");
     }
 
@@ -148,6 +158,12 @@ public class GameManager2D : MonoBehaviour
     {
         ended = true;
         Time.timeScale = 0f;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayLoseSound();
+        }
+
         hud.ShowGameOver("You are lost and isolated", "You got left behind");
     }
 
@@ -155,6 +171,12 @@ public class GameManager2D : MonoBehaviour
     {
         ended = true;
         Time.timeScale = 0f;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayWinSound();
+        }
+
         hud.ShowGameOver("Migration complete", "You stayed with the horde");
     }
 

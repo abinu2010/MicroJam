@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animalType: 2
   roundSeconds: 120
-  hordeStartDelaySeconds: 2.5
+  hordeStartDelaySeconds: 1
   hordeBaseSpeed: 6
   hordeMaxSpeed: 10
   speedRampSeconds: 120

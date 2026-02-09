@@ -5,6 +5,14 @@ public class MainMenuUI : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "Main";
 
+    private void Start()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayMenuMusic();
+        }
+    }
+
     public void PickFish()
     {
         GameSession.Instance.SetAnimal(AnimalType.Fish);

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: FishConfig
   m_EditorClassIdentifier: 
   animalType: 1
-  roundSeconds: 30
-  hordeStartDelaySeconds: 5
-  hordeBaseSpeed: 2
+  roundSeconds: 120
+  hordeStartDelaySeconds: 1
+  hordeBaseSpeed: 5
   hordeMaxSpeed: 10
   speedRampSeconds: 120
   playerHorizontalSpeed: 7

@@ -31,6 +31,11 @@ public class PlayerLives : MonoBehaviour
 
         currentLives -= 1;
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayObstacleHit();
+        }
+
         if (currentLives <= 0)
         {
             currentLives = 0;
